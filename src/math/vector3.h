@@ -212,4 +212,4 @@ Vector<3, T> operator/ (U scalar, const Vector<3, T>& v)
 	return Vector<3, T>(v.x / scalar, v.y / scalar, v.z / scalar);
 }
 
-typedef Vector<3, float32_t> gqVec3;
+typedef Vector<3, float32_t> Vec3;

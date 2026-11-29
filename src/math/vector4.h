@@ -15,7 +15,7 @@ struct Vector;
 template <uint32_t, uint32_t, typename>
 struct Matrix;
 
-typedef Vector<4, float32_t> gqVec4;
+typedef Vector<4, float32_t> Vec4;
 
 template<typename T>
 struct alignas(T) Vector<4, T>

@@ -67,7 +67,7 @@ Vector<3, T> rotate_point(Vector<3, T>  point, Vector<3, T> axis, float32_t angl
 	float32_t s = std::sin(angle);
 	float32_t c = std::cos(angle);
 
-	gqMat3 rotation_matrix = 
+	Mat3 rotation_matrix = 
 		{
 			std::pow(axis.x, 2.0f) * (1.0f - c) + c, axis.x * axis.y * (1.0f - c) - axis.z * s, axis.x * axis.z * (1.0f - c) + axis.y * s,
 			axis.x * axis.y * (1.0f - c) + axis.z * s, std::pow(axis.y, 2.0f) * (1.0f - c) + c, axis.y * axis.z * (1.0f - c) - axis.x * s,

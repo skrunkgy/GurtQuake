@@ -7,28 +7,25 @@
 #include "../core/types.h"
 #include "../math/math.h"
 
-typedef struct gqShaderParams_s
-{
+typedef struct ShaderParams_s {
 	union			color
 	{
 		struct { unsigned char		r,g,b,a; };
 		unsigned char*				data;
 	};
 
-} gqShaderParams_t;
+} ShaderParams_t;
 
 
-class gqShader : public gqResource
-{
-
+class Shader : public Resource {
 private:
 	uint32_t				program;
-	gqShaderParams_t		parameters;
+	ShaderParams_t		parameters;
 
 public:
 
-	gqShader();
-	~gqShader();
+	Shader();
+	~Shader();
 
 	void					InitEmpty();
 	void					Init( const char* filename );

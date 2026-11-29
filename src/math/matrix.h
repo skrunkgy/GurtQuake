@@ -183,6 +183,6 @@ struct alignas(T) Matrix
 	}
 };
 
-typedef Matrix<2, 2, float32_t> gqMat2;
-typedef Matrix<3, 3, float32_t> gqMat3;
-typedef Matrix<4, 4, float32_t> gqMat4;
+typedef Matrix<2, 2, float32_t> Mat2;
+typedef Matrix<3, 3, float32_t> Mat3;
+typedef Matrix<4, 4, float32_t> Mat4;

@@ -3,25 +3,20 @@
 #ifndef GQ_GAME_H
 #define GQ_GAME_H
 
-#include "actor.h"
+#include "entity.h"
+#include "resource.h"
 
-class gqGame
-{
-
+class Game {
 private:
-	
-	gqWorld*		world;
-	gqResource*		resourcePool; // FIXME: I am not sure who should be responsible for the resource pool
+	Resource*		resourcePool;
 
 public:
+	Entity*		entities;
 
-	gqActor*		actors;
-
-	gqGame();
-	~gqGame();
-
+	Game();
+	~Game();
 };
 
-extern gqGame*		gameLocal; // dont forget to define this later
+extern Game*		gameLocal; // dont forget to define this later
 
 #endif

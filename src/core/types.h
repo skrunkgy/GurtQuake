@@ -3,8 +3,7 @@
 #ifndef GQ_TYPES_H
 #define GQ_TYPES_H
 
-enum GQ_RETURN_CODE
-{
+enum GQ_RETURN_CODE {
 	GQ_SUCCESS,
 	GQ_ERR
 };

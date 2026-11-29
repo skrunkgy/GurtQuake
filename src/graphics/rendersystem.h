@@ -3,38 +3,14 @@
 #ifndef GQ_RENDERSYSTEM_H
 #define GQ_RENDERSYSTEM_H
 
-#include <queue>
-#include "shader.h"
+#include "../stl/queue.h"
 
+class gqRenderEntity; // just trust me vro
 
-class gqRenderModel;
+typedef struct gqDrawCommand_s {
 
-typedef struct gqDrawCommand_s
-{
-	// OpenGL stuff
-	uint32_t					VAO;
-	uint32_t					EBO;
-	uint32_t					shader;
-
-	// perhaps some flags or stuff?
-	gqShaderParams_t			parameters;
+	Queue<gqRenderEntity*> bullshit;
 
 } gqDrawCommand_t;
-
-class gqRenderSystem
-{
-
-public:
-
-	gqRenderSystem();
-	~gqRenderSystem();
-
-private:
-
-	std::queue<gqDrawCommand_t*>		commandBuffer;
-
-};
-
-extern gqRenderSystem*				renderer;
 
 #endif

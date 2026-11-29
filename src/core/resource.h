@@ -5,34 +5,29 @@
 
 #define MAX_RESOURCE_ALLOC		257
 
-class gqResource 
-{
+class Resource {
 public:
-	gqResource();
-	~gqResource();
+	Resource();
+	~Resource();
 
 	virtual 			void InitEmpty();
 	virtual 			void Init();
 
 private:
-	const char*			filepath;
+	char*			filepath;
 	void* 				data;
 };
 
-class gqResourceManager
-{
+class ResourceManager {
 public:
+	ResourceManager();
+	~ResourceManager();
 
-	gqResourceManager();
-	~gqResourceManager();
-
-	gqResource* GetResource( const char* name );
+	Resource* GetResource( const char* name );
 	void LoadFromFile( const char* name );
 
 private:
-
-	gqResource* resourcePool[MAX_RESOURCE_ALLOC];
-	
+	Resource* resourcePool[MAX_RESOURCE_ALLOC];
 
 };
 

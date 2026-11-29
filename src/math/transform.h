@@ -8,25 +8,25 @@
 #include "vector4.h"
 #include "matrix.h"
 
-struct gqTransform 
+struct Transform 
 {
-	gqMat3 basis;
-	gqVec3 position;
+	Mat3 basis;
+	Vec3 position;
 	
-	gqTransform();
-	~gqTransform();
+	Transform();
+	~Transform();
 
 	
 	// turns all these into a 4x4 transform matrix, left to right scale * rotation * position
-	gqMat4 GetMatrix() const
+	Mat4 GetMatrix() const
 	{
-		gqMat4 result = basis;
+		Mat4 result = basis;
 		result[3] = position;
 		result[3].w = 1.0;
-		return gqMat4(result);
+		return Mat4(result);
 	}
 
-	void RotateAxis(float32_t angle, gqVec3 axis)
+	void RotateAxis(float32_t angle, Vec3 axis)
 	{
 		AUTOFOR(i, 3)
 		{
@@ -35,10 +35,10 @@ struct gqTransform
 	}
 	
 	// A bit ugly, we should write code to convert matrices and vectors to different sizes
-	gqTransform operator* (const gqTransform& t)
+	Transform operator* (const Transform& t)
 	{
-		gqTransform result_t;
-		gqMat4 result = this->GetMatrix() * t.GetMatrix();
+		Transform result_t;
+		Mat4 result = this->GetMatrix() * t.GetMatrix();
 		result_t.basis = result;
 		result_t.position = result[3];
 		return result_t;
